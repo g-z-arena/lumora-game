@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LUMORA: النور المفقود</title>
+<meta name="claude:search" content="صفحة تفاعلية للعبة LUMORA: The Lost Light، لعبة ألغاز ومغامرة بين جزر عائمة: قصة متحركة، مستكشف للعوالم الأربعة، تجربة قدرات Zen، وموسوعة مخلوقات. Animated landing page for a light-puzzle adventure game.">
+<link rel="icon" href="img/icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Changa:wght@500;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#071a3d;--sky:#0b4fd6;--crystal:#6ff3ff;--cloud:#f1f9ff;--bloom:#ffd36b}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--night);color:var(--cloud);font:400 1.1rem/1.8 Tajawal,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.btn,.brand,.top nav a{font-family:Changa,sans-serif;line-height:1.35}
+h2{font-size:clamp(2rem,5vw,3.4rem);font-weight:800}
+.wrap{width:min(1120px,100% - 36px);margin-inline:auto}
+.center{text-align:center}
+.btn{display:inline-block;border:2px solid var(--crystal);border-radius:999px;padding:.5rem 1.4rem;font-size:1.05rem;font-weight:700;color:var(--cloud);background:#071a3dcc;text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 22px #6ff3ff80}
+.btn.solid,.btn[aria-pressed=true]{background:var(--crystal);color:var(--night)}
+.btn[aria-disabled=true]{opacity:.65;cursor:default;transform:none;box-shadow:none}
+:focus-visible{outline:3px solid var(--bloom);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:fixed;inset:0 0 auto;z-index:20;padding:8px 0;transition:background .3s}
+.top.scrolled{background:#071a3dee;box-shadow:0 4px 24px #0006}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.25rem;letter-spacing:.08em;color:inherit;text-decoration:none}
+.brand img{width:48px}
+.top nav{display:flex;gap:20px}
+.top nav a{color:var(--cloud);text-decoration:none;font-weight:500;border-bottom:2px solid transparent}
+.top nav a:hover,.top nav a.on{color:var(--crystal);border-color:var(--crystal)}
+.top .btn{font-size:.95rem;padding:.3rem 1rem}
+.progress{position:absolute;bottom:0;right:0;height:3px;width:100%;background:var(--crystal);box-shadow:0 0 10px var(--crystal);transform-origin:right;transform:scaleX(0)}
+@media(max-width:860px){.top nav{display:none}}
+</style>
+<header class="top" id="top"><div class="wrap">
+  <a class="brand" href="#hero" dir="ltr"><img src="img/lotus.png" alt="">LUMORA</a>
+  <nav aria-label="أقسام الصفحة"><a href="#story">القصة</a><a href="#worlds">العوالم</a><a href="#powers">القدرات</a><a href="#creatures">المخلوقات</a><a href="#controls">التحكم</a></nav>
+  <span><button class="btn" id="sound" type="button" aria-pressed="false">الصوت</button> <a class="btn solid" href="#download">حمّلها</a></span>
+</div><div class="progress" id="progress"></div></header>
+
+<style>
+.hero{position:relative;min-height:max(640px,100svh);display:flex;align-items:center;overflow:hidden;cursor:crosshair}
+.hero>img{position:absolute;inset:-24px;width:calc(100% + 48px);height:calc(100% + 48px);object-fit:cover;object-position:18% 60%;translate:var(--px,0) var(--py,0);animation:arrive 2.4s ease-out both}
+@keyframes arrive{from{scale:1.14;filter:brightness(2) blur(10px)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,#071a3de6 0,#071a3d99 34%,transparent 62%),linear-gradient(transparent 72%,var(--night))}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.hero .wrap{position:relative;z-index:2}
+.hero-copy{max-width:480px}
+.hero h1{font-size:clamp(3.2rem,9vw,6.4rem);font-weight:800;line-height:1.15}
+.hero h1 b{display:block;direction:ltr;text-align:right;background:linear-gradient(100deg,#fff 40%,var(--crystal) 50%,#fff 60%) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite;filter:drop-shadow(0 0 22px #0b4fd6)}
+@keyframes shine{from{background-position:100% 0}to{background-position:-50% 0}}
+.hero h1 small{display:block;font-size:.34em}
+.hero-copy>*{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.hero-copy>p{animation-delay:.5s;margin:14px 0 24px;font-size:1.25rem}
+.hero-copy>.actions{animation-delay:.75s;display:flex;flex-wrap:wrap;gap:12px}
+.hero-copy>.tip{animation-delay:1.4s;margin:22px 0 0;font-size:.95rem;color:var(--crystal)}
+@keyframes rise{from{opacity:0;transform:translateY(34px)}}
+@media(max-width:760px){
+.hero{align-items:flex-end;padding-bottom:30px}
+.hero>img{height:64%;object-position:14% 50%}
+.hero::after{background:linear-gradient(transparent 34%,var(--night) 62%)}
+}
+</style>
+<section class="hero" id="hero">
+  <img src="img/hero.webp" alt="Zen يقف على حافة صخرية أمام جزر عائمة وقلعة وشلالات">
+  <canvas id="motes" aria-hidden="true"></canvas>
+  <div class="wrap"><div class="hero-copy">
+    <h1><b>LUMORA</b><small>النور المفقود</small></h1>
+    <p>أرشِد Zen بين الجزر العائمة. أدِر المرايا والبلّورات، وأعِد النور إلى عالمٍ نسيه.</p>
+    <div class="actions"><a class="btn solid" href="#story">ابدأ الحكاية</a><a class="btn" href="#worlds">استكشف العوالم</a></div>
+    <p class="tip">المس السماء لتطلق نبضة نور</p>
+  </div></div>
+</section>
+
+<style>
+.story .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.stage{position:sticky;top:12svh;height:76svh;display:grid;place-items:center;align-self:start}
+.stage svg{width:100%;height:100%;overflow:visible}
+.shard{transition:transform 1.1s cubic-bezier(.3,1.3,.4,1),fill 1s,opacity 1s;transform-origin:200px 200px}
+.halo,.zen,.path{transition:opacity 1s}
+.zen,.path{opacity:0}
+.halo{animation:breathe 4s ease-in-out infinite;transform-origin:200px 200px}
+@keyframes breathe{50%{transform:scale(1.12)}}
+[data-step="1"] .halo{opacity:.15}
+[data-step="1"] .shard{transform:translate(var(--x),var(--y)) rotate(var(--r));fill:#7c5cc4}
+[data-step="2"] .shard{transform:translate(calc(var(--x)*.6),calc(var(--y)*.6)) rotate(calc(var(--r)*.4));opacity:.75}
+[data-step="2"] .halo{opacity:.4}
+[data-step="3"] .shard{transform:translate(calc(var(--x)*.9),calc(var(--y)*.9 - 30px)) scale(.55)}
+[data-step="3"] .zen,[data-step="4"] .zen{opacity:1}
+[data-step="4"] .path{opacity:1;animation:flow 1.2s linear infinite}
+[data-step="4"] .shard{transform:translate(calc(var(--x)*1.3),calc(var(--y)*.5 - 120px)) scale(.35);fill:var(--bloom)}
+@keyframes flow{to{stroke-dashoffset:-40}}
+.chapter{min-height:80svh;display:flex;flex-direction:column;justify-content:center;opacity:.25;transition:opacity .5s}
+.chapter.on{opacity:1}
+.chapter h3{font-size:clamp(1.8rem,4vw,2.8rem)}
+.chapter p{font-size:1.25rem;max-width:420px}
+@media(max-width:760px){
+.story .wrap{display:flex;flex-direction:column;gap:0}
+.stage{order:-1;align-self:stretch;top:54px;height:40svh;z-index:2;background:linear-gradient(var(--night) 80%,transparent)}
+.chapter{min-height:60svh}
+}
+</style>
+<section class="story" id="story"><div class="wrap">
+  <div>
+    <article class="chapter" data-s="0"><h2>عصر النور</h2><p>كانت البلّورة العظمى تضيء الجزر كلها، فتزهر المروج وتجري الشلالات.</p></article>
+    <article class="chapter" data-s="1"><h3>الكارثة</h3><p>ثم اختلّ توازنها وتحطّمت، وغرقت الجزر في السكون.</p></article>
+    <article class="chapter" data-s="2"><h3>الملاذ</h3><p>بقيت شظايا النور محفوظة في ملاذٍ قديم، تنتظر من يوقظها.</p></article>
+    <article class="chapter" data-s="3"><h3>الحارس</h3><p>استيقظ Zen، حارس صغير يحمل على جبينه أثر البلّورة.</p></article>
+    <article class="chapter" data-s="4"><h3>الرحلة</h3><p>والآن يمضي من جزيرة إلى أخرى ليعيد النور. وأنت من يدلّه.</p></article>
+  </div>
+  <div class="stage" id="stage" data-step="0" aria-hidden="true">
+    <svg viewBox="0 0 400 420">
+      <defs><radialGradient id="g"><stop offset="0" stop-color="#6ff3ff" stop-opacity=".7"/><stop offset="1" stop-color="#6ff3ff" stop-opacity="0"/></radialGradient></defs>
+      <circle class="halo" cx="200" cy="200" r="190" fill="url(#g)"/>
+      <g fill="#6ff3ff" stroke="#eaffff" stroke-width="2">
+        <path class="shard" style="--x:-90px;--y:-70px;--r:-38deg" d="M200 60 140 170 200 195Z"/>
+        <path class="shard" style="--x:95px;--y:-80px;--r:42deg" d="M200 60 260 170 200 195Z" fill-opacity=".8"/>
+        <path class="shard" style="--x:-120px;--y:30px;--r:55deg" d="M140 170 200 195 168 270Z" fill-opacity=".65"/>
+        <path class="shard" style="--x:125px;--y:45px;--r:-60deg" d="M260 170 200 195 232 270Z" fill-opacity=".55"/>
+        <path class="shard" style="--x:-40px;--y:110px;--r:-25deg" d="M200 195 168 270 200 340Z" fill-opacity=".9"/>
+        <path class="shard" style="--x:55px;--y:100px;--r:30deg" d="M200 195 232 270 200 340Z" fill-opacity=".7"/>
+      </g>
+      <path class="path" d="M40 400Q130 300 200 370T370 290" fill="none" stroke="#ffd36b" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 18"/>
+      <g class="zen" transform="translate(200 250)">
+        <ellipse cx="-24" cy="-72" rx="14" ry="44" fill="#cfe8ff" transform="rotate(-16 -24 -72)"/>
+        <ellipse cx="24" cy="-72" rx="14" ry="44" fill="#cfe8ff" transform="rotate(16 24 -72)"/>
+        <ellipse cy="-14" rx="52" ry="44" fill="#e9f6ff"/>
+        <path d="M0-40 11-24 0-8-11-24Z" fill="#35d8ff"/>
+        <path d="M-40 18H40L70 78Q0 52-78 84Z" fill="#1c5fe0"/>
+      </g>
+    </svg>
+  </div>
+</div></section>
+
+<style>
+.worlds{padding:90px 0 0}
+.tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:22px 0}
+.viewer{position:relative;height:min(76svh,640px);min-height:480px;overflow:hidden}
+.slide{position:absolute;inset:0;background:center/cover;opacity:0;scale:1.1;transition:opacity 1s,scale 7s ease-out}
+.slide.on{opacity:1;scale:1}
+.viewer::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--night),transparent 18%,transparent 40%,#071a3df5)}
+.viewer canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.info{position:absolute;bottom:26px;inset-inline:0;z-index:2}
+.info h3{font-size:clamp(2rem,5vw,3.2rem)}
+.info p{max-width:560px;min-height:3.6em}
+.levels{display:flex;gap:clamp(8px,2vw,18px);margin-top:12px;list-style:none;padding:0}
+.levels button{width:34px;height:34px;rotate:45deg;border:2px solid var(--crystal);background:#071a3dcc;color:var(--cloud);cursor:pointer;border-radius:6px}
+.levels button span{display:block;rotate:-45deg;font-size:.85rem}
+.levels button[aria-pressed=true]{background:var(--bloom);color:var(--night);border-color:var(--bloom)}
+.lname{color:var(--bloom);font-weight:700;margin-top:12px;min-height:1.8em}
+</style>
+<section class="worlds" id="worlds">
+  <div class="wrap center"><h2>أربعة عوالم، 32 مرحلة</h2>
+    <div class="tabs" id="tabs" role="group" aria-label="اختر عالماً"></div></div>
+  <div class="viewer" id="viewer">
+    <div id="slides"></div><canvas id="weather" aria-hidden="true"></canvas>
+    <div class="info"><div class="wrap"><h3 id="wname"></h3><p id="wdesc"></p><ol class="levels" id="levels" aria-label="المراحل"></ol><div class="lname" id="lname" aria-live="polite"></div></div></div>
+  </div>
+</section>
+
+<style>
+.powers{padding:90px 0}
+.play{margin-top:30px;border:2px solid #6ff3ff55;border-radius:26px;overflow:hidden;background:linear-gradient(#0d347f,#061331)}
+.play svg{width:100%;height:auto;display:block;direction:ltr}
+.bridge,.ring,.wings{opacity:0}
+.bridge{transition:opacity .8s}
+.pulse .bridge{opacity:1}
+.pulse .ring{animation:ring 1.2s ease-out}
+@keyframes ring{from{opacity:1;r:10px}to{opacity:0;r:340px}}
+.hop{transition:none}
+.glide .hop{animation:glide 2.6s ease-in-out}
+.glide .wings{opacity:.8}
+@keyframes glide{30%{transform:translate(160px,-110px)}75%{transform:translate(480px,-40px)}90%{transform:translate(480px,-40px)}}
+.petal{transform:scale(.45);transition:transform .9s cubic-bezier(.3,1.6,.4,1),fill .9s;fill:#4a6aa8}
+.bloomed .petal{transform:scale(1.2);fill:#ffd36b}
+.picks{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:20px}
+.picks .btn{display:flex;align-items:center;gap:8px}
+.picks img{width:28px;height:28px;object-fit:contain}
+#pdesc{min-height:3.6em;margin-top:12px}
+</style>
+<section class="powers" id="powers"><div class="wrap center">
+  <h2>جرّب قدرات Zen</h2>
+  <p>ثلاث قوى تستيقظ مع الرحلة. اختر واحدة وشاهد أثرها.</p>
+  <div class="play">
+    <svg viewBox="0 0 800 340" id="scene" role="img" aria-label="Zen على جزيرة وأمامه هاوية وزهور نائمة">
+      <path d="M0 250H240L200 340H30Z M560 250H800V340H600Z" fill="#35528c"/>
+      <path d="M0 242H240V256H0Z M560 242H800V256H560Z" fill="#4fd39a"/>
+      <g class="bridge" fill="#6ff3ff"><path d="M252 246h64v12h-64zM330 246h64v12h-64zM408 246h64v12h-64zM486 246h62v12h-62z"/></g>
+      <circle class="ring" cx="120" cy="200" r="10" fill="none" stroke="#6ff3ff" stroke-width="5"/>
+      <g id="flowers"></g>
+      <g class="hop"><g transform="translate(120 208)">
+        <path class="wings" d="M-14 0-90-30-60 14ZM14 0 90-30 60 14Z" fill="#6ff3ff"/>
+        <ellipse cx="-9" cy="-42" rx="6" ry="21" fill="#cfe8ff" transform="rotate(-14 -9 -42)"/><ellipse cx="9" cy="-42" rx="6" ry="21" fill="#cfe8ff" transform="rotate(14 9 -42)"/>
+        <ellipse cy="-12" rx="24" ry="20" fill="#e9f6ff"/><path d="M0-24 5-16 0-8-5-16Z" fill="#35d8ff"/><path d="M-18 4H18L28 34Q0 24-34 36Z" fill="#1c5fe0"/>
+      </g></g>
+    </svg>
+  </div>
+  <div class="picks" role="group" aria-label="القدرات">
+    <button class="btn" data-p="pulse" aria-pressed="false"><img src="img/pulse.png" alt="">نبضة النور</button>
+    <button class="btn" data-p="glide" aria-pressed="false"><img src="img/glide.png" alt="">انزلاق النور</button>
+    <button class="btn" data-p="bloom" aria-pressed="false"><img src="img/bloom.png" alt="">تفتّح الطاقة</button>
+  </div>
+  <p id="pdesc" aria-live="polite"></p>
+</div></section>
+
+<style>
+.creatures{padding:80px 0}
+.meter{height:10px;border-radius:9px;background:#ffffff1f;max-width:420px;margin:12px auto;overflow:hidden}
+.meter i{display:block;height:100%;width:100%;background:var(--bloom);transform-origin:right;transform:scaleX(0);transition:transform .6s}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:16px;margin-top:24px}
+.cr{perspective:900px;height:270px;border:0;background:none;padding:0;cursor:pointer;color:inherit;font:inherit}
+.cr>span{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s}
+.cr[aria-pressed=true]>span{transform:rotateY(180deg)}
+.cr:hover>span{translate:0 -5px}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:22px;padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid #6ff3ff44;background:#0d2a63}
+.back{transform:rotateY(180deg);border-color:var(--c);background:radial-gradient(at 50% 0,color-mix(in srgb,var(--c) 35%,#0d2a63),#0d2a63 70%)}
+.orb{width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--c) 55%,transparent 72%);animation:float 3.4s ease-in-out infinite}
+.front .orb{filter:brightness(.25) blur(3px)}
+@keyframes float{50%{transform:translateY(-9px)}}
+.face b{font-family:Changa;font-size:1.15rem}
+.face small{font-size:.92rem;line-height:1.6;text-align:center}
+.face em{font-style:normal;color:var(--bloom);font-size:.85rem}
+@media(max-width:560px){.grid{grid-template-columns:1fr 1fr;gap:10px}.face{padding:8px}.face small{font-size:.82rem}}
+</style>
+<section class="creatures" id="creatures"><div class="wrap center">
+  <h2>موسوعة المخلوقات</h2>
+  <p id="count" aria-live="polite"></p>
+  <div class="meter"><i id="meter"></i></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+.ctrl{padding:70px 0;text-align:center}
+.keys{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:26px}
+.key{min-width:76px;padding:10px 16px;border-radius:14px;border:2px solid #6ff3ff77;background:#0d2a63;color:var(--cloud);box-shadow:0 7px 0 #04112c;cursor:pointer;font-size:1.3rem;transition:transform .1s,box-shadow .1s,background .2s}
+.key small{display:block;font-size:.8rem;color:var(--crystal)}
+.key.hit{transform:translateY(7px);box-shadow:0 0 24px var(--crystal);background:var(--sky)}
+#kdesc{margin-top:22px;min-height:3.6em;font-size:1.2rem}
+</style>
+<section class="ctrl" id="controls"><div class="wrap">
+  <h2>جرّب التحكم</h2>
+  <p>اضغط على زر هنا أو على لوحة مفاتيحك.</p>
+  <div class="keys" id="keys" dir="ltr"></div>
+  <p id="kdesc" aria-live="polite">على الهاتف: عصا حركة يساراً وأزرار للقفز والتفاعل والقدرات يميناً.</p>
+</div></section>
+
+<style>
+.get{padding:80px 0 50px;text-align:center;background:linear-gradient(var(--night),#0b4fd6)}
+.get img{width:150px;border-radius:30px;animation:float 4s ease-in-out infinite}
+.get .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:24px 0 0}
+footer{background:#0b4fd6;text-align:center;padding:24px;font-size:.95rem}
+</style>
+<section class="get" id="download"><div class="wrap">
+  <img src="img/icon.png" alt="أيقونة لعبة LUMORA">
+  <h2>النور ينتظرك</h2>
+  <p>العب بالعربية أو الإنجليزية.</p>
+  <div class="actions">
+    <a class="btn solid" id="win" aria-disabled="true">نسخة ويندوز قريباً</a>
+    <a class="btn" id="apk" aria-disabled="true">نسخة أندرويد قريباً</a>
+  </div>
+</div></section>
+<footer>تطوير استوديو Creatix للتطوير الإبداعي بالتعاون مع فريق GZ Arena</footer>
+
+<script>
+// ===== روابط التحميل: حط الرابط بين علامتي التنصيص والزرار هيشتغل لوحده =====
+const LINKS = { win: "", apk: "" };
+const LABELS = { win: "حمّل لويندوز", apk: "حمّل لأندرويد" };
+for (const k in LINKS) if (LINKS[k]) {
+  const a = document.getElementById(k);
+  a.href = LINKS[k]; a.textContent = LABELS[k]; a.removeAttribute("aria-disabled");
+}
+const $ = id => document.getElementById(id);
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// ===== الصوت (مقفول لحد ما الزائر يشغّله) =====
+const ambience = new Audio("audio/ambience.mp3"), chime = new Audio("audio/chime.wav");
+ambience.loop = true; ambience.volume = .45; chime.volume = .6;
+let soundOn = false;
+function ding() { if (soundOn) { chime.currentTime = 0; chime.play().catch(() => {}); } }
+$("sound").onclick = () => {
+  soundOn = !soundOn;
+  $("sound").setAttribute("aria-pressed", soundOn);
+  soundOn ? ambience.play().catch(() => {}) : ambience.pause();
+};
+
+// ===== الشريط العلوي =====
+const links = [...document.querySelectorAll(".top nav a")];
+function onScroll() {
+  $("top").classList.toggle("scrolled", scrollY > 40);
+  $("progress").style.transform = `scaleX(${scrollY / Math.max(1, document.body.scrollHeight - innerHeight)})`;
+}
+addEventListener("scroll", onScroll, { passive: true }); onScroll();
+const spy = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.hash === "#" + e.target.id));
+}), { rootMargin: "-45% 0px -50% 0px" });
+document.querySelectorAll("section[id]").forEach(s => spy.observe(s));
+
+// ===== الجزيئات: سماء الواجهة + طقس العوالم =====
+const WORLDS = [
+  { id: "verdant_isles", name: "الجزر الخضراء", desc: "مروج مشمسة وشلالات، وهنا تبدأ رحلة Zen.", color: "#ffb7d5", vy: .5, sway: 1.2 },
+  { id: "crystal_peaks", name: "قمم البلّور", desc: "أبراج كوارتز ومنشورات تكسر الأشعة في ضباب الجليد.", color: "#eaffff", vy: 1.1, sway: .4 },
+  { id: "twilight_woods", name: "غابات الشفق", desc: "غابة مسحورة تحت سماء بنفسجية، تكشف ظلالها مساراتٍ خفية.", color: "#9dffcb", vy: -.15, sway: 1.6 },
+  { id: "celestial_garden", name: "الحديقة السماوية", desc: "ملاذ نجمي فوق الغيوم الذهبية، حيث يجتمع النور كله.", color: "#ffd36b", vy: -.6, sway: .5 },
+];
+let world = 0;
+function particles(canvas, style) {
+  const ctx = canvas.getContext("2d"), dots = [], rings = [];
+  let visible = false, t = 0;
+  const size = () => { canvas.width = canvas.clientWidth; canvas.height = canvas.clientHeight; };
+  new ResizeObserver(size).observe(canvas);
+  for (let i = 0; i < 60; i++) dots.push({ x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2.6, p: Math.random() * 7 });
+  new IntersectionObserver(es => visible = es[0].isIntersecting).observe(canvas);
+  (function frame() {
+    requestAnimationFrame(frame);
+    if (!visible) return;
+    const w = canvas.width, h = canvas.height, s = style();
+    t += .016; ctx.clearRect(0, 0, w, h);
+    for (const d of dots) {
+      if (!calm) { d.y = (d.y + s.vy * d.r * .0006 + 1) % 1; d.x = (d.x + Math.sin(t + d.p) * s.sway * .0006 + 1) % 1; }
+      ctx.globalAlpha = .35 + .5 * Math.abs(Math.sin(t + d.p));
+      ctx.fillStyle = s.color; ctx.shadowColor = s.color; ctx.shadowBlur = 10;
+      ctx.beginPath(); ctx.arc(d.x * w, d.y * h, d.r, 0, 7); ctx.fill();
+    }
+    ctx.strokeStyle = "#6ff3ff"; ctx.lineWidth = 3;
+    for (let i = rings.length - 1; i >= 0; i--) {
+      const g = rings[i]; g.r += 7; g.a -= .016;
+      if (g.a <= 0) { rings.splice(i, 1); continue; }
+      ctx.globalAlpha = g.a; ctx.beginPath(); ctx.arc(g.x, g.y, g.r, 0, 7); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  })();
+  return (x, y) => rings.push({ x, y, r: 4, a: 1 });
+}
+const pulseAt = particles($("motes"), () => ({ color: "#d9fcff", vy: -.4, sway: 1 }));
+particles($("weather"), () => WORLDS[world]);
+
+const hero = $("hero");
+hero.addEventListener("pointerdown", e => {
+  if (e.target.closest("a")) return;
+  const r = hero.getBoundingClientRect(); pulseAt(e.clientX - r.left, e.clientY - r.top); ding();
+});
+hero.addEventListener("pointermove", e => {
+  if (calm || e.pointerType !== "mouse") return;
+  hero.style.setProperty("--px", (e.clientX / innerWidth - .5) * -30 + "px");
+  hero.style.setProperty("--py", (e.clientY / innerHeight - .5) * -20 + "px");
+});
+
+// ===== القصة =====
+const story = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  document.querySelectorAll(".chapter").forEach(c => c.classList.toggle("on", c === e.target));
+  $("stage").dataset.step = e.target.dataset.s;
+}), { rootMargin: matchMedia("(max-width:760px)").matches ? "-65% 0px -25% 0px" : "-45% 0px -45% 0px" });
+document.querySelectorAll(".chapter").forEach(c => story.observe(c));
+
+// ===== العوالم =====
+const LEVELS = ["المَرج المُشرق", "المدرجات التوأم", "ملاذ المنشور", "مُرحِّل البلّور", "جسور لومينا", "المظلّة الخفيّة", "برج الرنين", "قلب الجزر الخضراء"];
+WORLDS.forEach((w, i) => {
+  $("slides").insertAdjacentHTML("beforeend", `<div class="slide" style="background-image:url(img/${w.id}.webp)"></div>`);
+  const b = document.createElement("button");
+  b.className = "btn"; b.type = "button"; b.textContent = w.name; b.onclick = () => showWorld(i);
+  $("tabs").append(b);
+});
+function showWorld(i) {
+  world = i;
+  const w = WORLDS[i];
+  [...$("slides").children].forEach((s, j) => s.classList.toggle("on", i === j));
+  [...$("tabs").children].forEach((b, j) => b.setAttribute("aria-pressed", i === j));
+  $("wname").textContent = w.name; $("wdesc").textContent = w.desc;
+  $("levels").innerHTML = ""; $("lname").textContent = "";
+  // أسماء المراحل متاحة للعالم الأول
+  for (let n = 1; n <= 8; n++) {
+    const li = document.createElement("li"), b = document.createElement("button");
+    b.type = "button"; b.innerHTML = `<span>${n}</span>`; b.setAttribute("aria-label", "المرحلة " + n);
+    b.setAttribute("aria-pressed", "false");
+    b.onclick = () => {
+      $("levels").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+      $("lname").textContent = i === 0 ? `المرحلة ${n}: ${LEVELS[n - 1]}` : `المرحلة ${n} من ${w.name}`;
+      ding();
+    };
+    li.append(b); $("levels").append(li);
+  }
+}
+showWorld(0);
+
+// ===== القدرات =====
+const POWERS = {
+  pulse: ["pulse", "تكشف الجسور الخفية والمخلوقات المتخفية. تستيقظ في المرحلة 1."],
+  glide: ["glide", "اقفز واستمر بالضغط لتعبر الهاوية. تستيقظ في المرحلة 3."],
+  bloom: ["bloomed", "تُحيي الزهور النائمة ونباتات الشمس. تستيقظ في المرحلة 5."],
+};
+for (const x of [620, 690, 752]) {
+  let f = `<g transform="translate(${x} 226)"><path d="M0 0V18" stroke="#4fd39a" stroke-width="4"/>`;
+  for (let a = 0; a < 360; a += 60) f += `<g transform="rotate(${a})"><ellipse class="petal" cy="-11" rx="6" ry="12"/></g>`;
+  $("flowers").insertAdjacentHTML("beforeend", f + `<circle r="6" fill="#fff"/></g>`);
+}
+document.querySelectorAll("[data-p]").forEach(b => b.onclick = () => {
+  const [cls, text] = POWERS[b.dataset.p], scene = $("scene");
+  scene.classList.remove("pulse", "glide", "bloomed");
+  void scene.getBoundingClientRect(); // إعادة تشغيل الحركة
+  scene.classList.add(cls);
+  document.querySelectorAll("[data-p]").forEach(x => x.setAttribute("aria-pressed", x === b));
+  $("pdesc").textContent = text; ding();
+});
+
+// ===== المخلوقات =====
+const CREATURES = [
+  ["برعم الطحلب", 0, "#6bf08f", "مخلوق عشبي فضولي بقبعة من أوراق السرخس، يحب القفز قرب Zen."],
+  ["قافز البتلات", 0, "#ffa3c7", "روح مروج رشيقة ببتلات لوتس وردية، تقفز فرحاً مع تفتّح الطاقة."],
+  ["غزال الندى", 0, "#75fae0", "مخلوق نادر وخجول بقرون بلّورية زمردية."],
+  ["خنفساء المنشور", 1, "#7ae6ff", "صدفة ماسية شفافة ينبض داخلها قلب أزرق."],
+  ["عثّة الجليد", 1, "#adebff", "فراشة بأربعة أجنحة من الكوارتز الصقيعي."],
+  ["جرو الشفق", 1, "#a3ccff", "روح جبلية بذيلين بلّوريين، لا يظهر إلا بنبضة النور."],
+  ["بومة الفانوس", 2, "#ffd66b", "بعينين ذهبيتين وفانوس يتدلى من ذيلها."],
+  ["ظلّ الغسق", 2, "#bd8fff", "من ضباب الليل، يخرج من الظلال عند إطلاق نبضة النور."],
+  ["جرس القمر", 2, "#9ef5fa", "يشبه قنديلاً شفافاً يطفو فوق الأطلال البعيدة."],
+  ["عصفور النجوم", 3, "#ffe67a", "طائر صغير بأجنحة ذهبية وذيل من غبار النجوم."],
+  ["روح اللوتس الشمسي", 3, "#ffd15c", "لوتس عائم يحتضن شمساً مصغّرة."],
+  ["ناسجة الأثير", 3, "#fff0a3", "تنين لؤلؤي نادر بستة أجنحة وتاج نجمي."],
+];
+let found = 0;
+function tally() {
+  $("count").textContent = found === 12 ? "اكتملت الموسوعة!" : `اقلب البطاقة لتكتشف المخلوق. اكتشفت ${found} من 12.`;
+  $("meter").style.transform = `scaleX(${found / 12})`;
+}
+CREATURES.forEach(([name, w, color, desc], i) => {
+  const b = document.createElement("button");
+  b.className = "cr"; b.type = "button"; b.style.setProperty("--c", color);
+  b.setAttribute("aria-pressed", "false"); b.setAttribute("aria-label", "مخلوق خفي رقم " + (i + 1));
+  b.innerHTML = `<span><span class="face front"><i class="orb"></i><b>؟؟؟</b><em>${WORLDS[w].name}</em></span><span class="face back"><i class="orb"></i><b>${name}</b><small>${desc}</small></span></span>`;
+  b.onclick = () => {
+    if (b.getAttribute("aria-pressed") === "true") return;
+    b.setAttribute("aria-pressed", "true"); b.setAttribute("aria-label", name + ". " + desc);
+    found++; tally(); ding();
+  };
+  $("grid").append(b);
+});
+tally();
+
+// ===== التحكم =====
+const KEYS = [
+  ["KeyW", "W", "أمام", "التحرك للأمام (أو السهم العلوي)."], ["KeyA", "A", "يسار", "التحرك لليسار."],
+  ["KeyS", "S", "خلف", "التحرك للخلف."], ["KeyD", "D", "يمين", "التحرك لليمين."],
+  ["Space", "Space", "قفز", "القفز، ومع الاستمرار بالضغط: انزلاق النور."], ["KeyE", "E", "تفاعل", "تدوير المرآة أو البلّورة."],
+  ["KeyR", "R", "إعادة", "إعادة المرايا إلى وضعها الأول."], ["KeyQ", "Q", "نبضة", "إطلاق نبضة النور."], ["KeyF", "F", "تفتّح", "إطلاق تفتّح الطاقة."],
+];
+const caps = {};
+function press(code) {
+  const k = KEYS.find(x => x[0] === code); if (!k) return;
+  caps[code].classList.add("hit"); setTimeout(() => caps[code].classList.remove("hit"), 180);
+  $("kdesc").textContent = k[3];
+}
+for (const [code, label, short] of KEYS) {
+  const b = document.createElement("button");
+  b.className = "key"; b.type = "button"; b.innerHTML = `${label}<small>${short}</small>`;
+  b.onclick = () => press(code);
+  caps[code] = b; $("keys").append(b);
+}
+let keysVisible = false;
+new IntersectionObserver(es => keysVisible = es[0].isIntersecting).observe($("controls"));
+addEventListener("keydown", e => {
+  if (!keysVisible || !caps[e.code] || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.code === "Space") { if (e.target.closest("button,a")) return; e.preventDefault(); }
+  press(e.code);
+});
+</script>
+</body>
+</html>
